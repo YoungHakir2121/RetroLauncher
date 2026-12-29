@@ -2,6 +2,12 @@
 
 #include <string.h>
 
+#ifdef _WIN32
+#define RL_PATH_SEPARATOR '\\'
+#else
+#define RL_PATH_SEPARATOR '/'
+#endif
+
 static int rl_component_is_reserved(const char *start, size_t length) {
 	static const char *const names[] = {"CON", "PRN", "AUX", "NUL"};
 	size_t stem_length = 0u;
@@ -9,12 +15,12 @@ static int rl_component_is_reserved(const char *start, size_t length) {
 	char stem[5];
 	while (stem_length < length && start[stem_length] != '.') ++stem_length;
 	if (stem_length == 0u || stem_length > 4u) return 0;
-	for (i = 0u; i < stem_length; ++i) {
+	for (i = 0; i < stem_length; ++i) {
 		char c = start[i];
 		stem[i] = (c >= 'a' && c <= 'z') ? (char)(c - 'a' + 'A') : c;
 	}
 	stem[stem_length] = '\0';
-	for (i = 0u; i < sizeof(names) / sizeof(names[0]); ++i)
+	for (i = 0; i < sizeof(names) / sizeof(names[0]); ++i)
 		if (strcmp(stem, names[i]) == 0) return 1;
 	return (stem_length == 4u
 	     && ((memcmp(stem, "COM", 3u) == 0) || (memcmp(stem, "LPT", 3u) == 0))
@@ -68,7 +74,7 @@ int rl_path_join(const char *root, const char *name, char *out, size_t out_size)
 	}
 	memcpy(out, root, root_length);
 	if (root_length > 0u && out[root_length - 1u] != '\\' && out[root_length - 1u] != '/')
-		out[root_length++] = '\\';
+		out[root_length++] = RL_PATH_SEPARATOR;
 	memcpy(out + root_length, name, name_length + 1u);
 	return 1;
 }
