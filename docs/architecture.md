@@ -23,3 +23,19 @@ Only the UI thread touches window state. Worker operations return bounded result
 ## Storage
 
 Portable mode is rooted beside the executable and never silently falls back to AppData. Installed mode stores mutable data under `APPDATA`.
+
+## Handoff layout
+
+The public integration header is `include/retrolaunch.h`. Each implementation
+area also has a local interface header:
+
+- `src/platform/platform.h`
+- `src/profiles/profile.h`
+- `src/minecraft/minecraft.h`
+- `src/download/download.h`
+- `src/java/java.h`
+- `src/ui/ui.h`
+- `src/f2f/f2f.h`
+
+Tests are separated into `tests/unit`, `tests/integration`, and
+`tests/fixtures`. Production modules must not contain test-only behavior.

@@ -28,3 +28,9 @@ tools/build-launcher.sh
 On Windows, `tools/build-launcher.bat` uses the same compatibility baseline. Both scripts run the PE and instruction-set audits. Passing a smoke build is not proof of Windows XP/Pentium III compatibility; that requires the pinned toolchain and the real hardware tests in the specification.
 
 The CI cross-compiler is used only for smoke builds. `toolchain.lock` remains incomplete until the exact compiler package, version, revision, and checksum have been established.
+
+## Development handoff
+
+Use [`docs/handoff-for-glm.md`](docs/handoff-for-glm.md) as the continuation
+guide. Repository-wide rules are in [`AGENTS.md`](AGENTS.md), and module
+interfaces are documented by the headers under `src/*/*.h`.

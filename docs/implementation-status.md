@@ -73,6 +73,8 @@ Additional implementation batch:
 - Added Windows CreateProcess argument quoting with control-character rejection.
 - Added UTF-8 rotating-log write interface and build script integration.
 - Profile persistence now builds `profiles/profiles.txt` with a separator-safe join.
+- Added a module-oriented repository handoff structure under `src/*`, test
+  directories, license/certificate/localization reserves, and continuation docs.
 
 The Java fixture was generated with `UUID.nameUUIDFromBytes("OfflinePlayer:test".getBytes(UTF_8))` and equals `530fa97a-357f-3c19-94d3-0c5c65c18fe8`. The Windows CryptoAPI path has not yet been compiled or run on Windows.
 
