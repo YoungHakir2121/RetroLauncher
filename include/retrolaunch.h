@@ -63,6 +63,11 @@ typedef struct {
 int rl_java_detect(rl_java_runtime *runtime);
 int rl_java_run(const wchar_t *java_exe, const wchar_t *command_line,
                 const wchar_t *working_directory, DWORD *process_id);
+int rl_windows_arg_quote(const char *argument, char *out, size_t out_size);
+int rl_minecraft_rules_allow(const char *rules_json,
+                             const char *os_name, const char *arch,
+                             int *allowed);
+int rl_log_write(const wchar_t *data_root, const wchar_t *line);
 
 #ifdef _WIN32
 int rl_storage_initialize(rl_storage_mode requested, rl_storage_mode *selected,

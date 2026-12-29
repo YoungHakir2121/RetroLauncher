@@ -65,6 +65,17 @@ int main(void) {
 		CHECK(strstr(args,"C:\\data")!=NULL);
 	}
 	{
+		char quoted[256];
+		int allowed=0;
+		CHECK(rl_windows_arg_quote("C:\\Program Files\\Minecraft",quoted,sizeof(quoted)));
+		CHECK(strcmp(quoted,"\"C:\\Program Files\\Minecraft\"")==0);
+		CHECK(!rl_windows_arg_quote("bad\narg",quoted,sizeof(quoted)));
+		CHECK(rl_minecraft_rules_allow("{\"action\":\"allow\",\"os\":{\"name\":\"windows\"}}","windows","x86",&allowed));
+		CHECK(allowed==1);
+		CHECK(rl_minecraft_rules_allow("{\"action\":\"disallow\",\"os\":{\"name\":\"windows\"}}","linux","x86",&allowed));
+		CHECK(allowed==1);
+	}
+	{
 		char long_path[RL_RELATIVE_PATH_MAX + 2];
 		memset(long_path, 'a', sizeof(long_path) - 1u);
 		long_path[sizeof(long_path) - 1u] = '\0';

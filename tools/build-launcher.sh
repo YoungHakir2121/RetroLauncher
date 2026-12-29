@@ -14,7 +14,8 @@ mkdir -p build
     -o build/RetroLaunch.exe \
     src/app/main.c src/profiles/profile.c src/platform/paths.c \
     src/platform/storage_win32.c src/minecraft/metadata.c src/download/hash.c \
-    src/java/java.c -Iinclude -ladvapi32 -lshell32 -lcomctl32 -luser32
+    src/java/java.c src/minecraft/rules.c src/platform/log.c \
+    -Iinclude -ladvapi32 -lshell32 -lcomctl32 -luser32
 cp resources/RetroLaunch.exe.manifest build/RetroLaunch.exe.manifest
 python3 tools/verify-pe.py build/RetroLaunch.exe
 python3 tools/verify-instruction-set.py build/RetroLaunch.exe

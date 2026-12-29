@@ -109,13 +109,12 @@ int rl_profile_offline_uuid(const char *name, char out[37]) {
 static int rl_profile_store_join(const wchar_t *root, wchar_t *out, size_t capacity) {
 	size_t root_length=wcslen(root);
 	static const wchar_t suffix[] = L"\\profiles\\profiles.txt";
-	size_t suffix_length=sizeof(suffix)/sizeof(suffix[0])-1u;
-	if(root_length+suffix_length>=capacity) return 0;
+	size_t suffix_length=sizeof(suffix)/sizeof(suffix[0])-2u;
+	size_t separator=root_length==0u||root[root_length-1u]==L'\\'?0u:1u;
+	if(root_length+separator+suffix_length>=capacity)return 0;
 	memcpy(out,root,(root_length+1u)*sizeof(wchar_t));
-	if(root_length==0u||out[root_length-1u]!=L'\\') out[root_length++]=L'\\';
-	else suffix_length=0u;
-	memcpy(out+(root_length), (suffix_length ? suffix+1 : suffix),
-	       (wcslen(suffix_length ? suffix+1 : suffix)+1u)*sizeof(wchar_t));
+	if(separator)out[root_length++]=L'\\';
+	memcpy(out+root_length,suffix+1,((suffix_length)+1u)*sizeof(wchar_t));
 	return 1;
 }
 
