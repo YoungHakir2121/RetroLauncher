@@ -54,6 +54,11 @@ The Java fixture was generated with `UUID.nameUUIDFromBytes("OfflinePlayer:test"
 - Compiler revision/checksum and third-party dependency checksums have not been independently established; lock files are intentionally marked incomplete.
 - The CI cross-compiler is a smoke-test environment, not the pinned release toolchain.
 - No audited XP-compatible Noise implementation is pinned. F2F cryptographic work must not proceed by inventing primitives or state handling.
+- The latest GitHub Actions run (commit `42c1cf1`) is `action_required` with no jobs started. The hosted Windows smoke-build has therefore not run; repository action approval is outside this session's access.
+
+## Validation boundary
+
+The host C tests, PE-auditor unit tests, Python syntax checks, and decoder smoke check passed locally. The Win32 launcher and storage modules have not been compiled. Do not infer Windows compatibility from the host checks.
 
 ## External validation still required
 
