@@ -1,0 +1,18 @@
+schema=1
+project=RetroLaunch
+target=32-bit-i686-windows
+
+[launcher]
+compiler=i686-w64-mingw32-gcc
+expected-version=not-installed-in-this-environment
+major-subsystem-version=5
+minor-subsystem-version=1
+crt=MSVCRT
+threading-model=win32
+compiler-flags=-std=c99 -Os -march=pentium3 -mtune=pentium3 -mno-sse2 -mfpmath=387 -D_WIN32_WINNT=0x0501 -DWINVER=0x0501 -static -mwindows -municode -Wl,--major-subsystem-version,5,--minor-subsystem-version,1
+
+[installer]
+technology=NSIS
+compiler=makensis
+expected-version=not-installed-in-this-environment
+xp-verification=required

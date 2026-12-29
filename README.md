@@ -1,15 +1,25 @@
-# RetroLaunch — GitHub Copilot package
+# RetroLaunch
 
-## Files
-- `docs/RETROLAUNCH_SPECIFICATION.md` — full converted engineering specification.
-- `.github/copilot-instructions.md` — repository-wide Copilot custom instructions.
-- `.github/prompts/retrolaunch-implement.prompt.md` — reusable implementation prompt for Copilot Chat/Agent.
-- `AGENTS.md` — agent instructions for compatible coding agents.
+RetroLaunch is a native Windows launcher project for Minecraft: Java Edition. The authoritative product contract is [`docs/RETROLAUNCH_SPECIFICATION.md`](docs/RETROLAUNCH_SPECIFICATION.md).
 
-## Install into a repository
-Copy the contents of this package into the root of your RetroLaunch Git repository. The specification is placed under `docs/` in the recommended repository layout.
+## Current implementation
 
-GitHub Copilot reads repository custom instructions from `.github/copilot-instructions.md`. The prompt file can be invoked from Copilot Chat where prompt files are supported. `AGENTS.md` provides an additional agent-instruction entry point for compatible tools.
+The repository includes an initial C99/Win32 window, profile-name and path-validation foundations, a Windows CryptoAPI-backed offline UUID routine, and build/audit scripts. This is not a complete launcher and is not release-ready. See [`docs/implementation-status.md`](docs/implementation-status.md) for verified work and outstanding acceptance checks.
 
-## Important
-The Markdown conversion preserves document text and tables, but DOCX-specific page layout and some visual formatting are not represented. Review code blocks, tables, and numbered lists before using it as a formal controlled specification.
+## Local checks
+
+Run host-independent checks with:
+
+```sh
+make test
+```
+
+For the launcher smoke build, install a compatible i686 MinGW-w64/MSVCRT toolchain and GNU binutils, then run:
+
+```sh
+tools/build-launcher.sh
+```
+
+On Windows, `tools/build-launcher.bat` uses the same compatibility baseline. Both scripts run the PE and instruction-set audits. Passing a smoke build is not proof of Windows XP/Pentium III compatibility; that requires the pinned toolchain and the real hardware tests in the specification.
+
+The CI cross-compiler is used only for smoke builds. `toolchain.lock` remains incomplete until the exact compiler package, version, revision, and checksum have been established.

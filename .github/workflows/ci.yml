@@ -1,0 +1,26 @@
+name: RetroLaunch CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  host-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run host-independent unit tests
+        run: make test
+      - name: Check Python verification scripts
+        run: python3 -m py_compile tools/verify-pe.py tools/verify-instruction-set.py
+
+  windows-smoke-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install cross-compiler for smoke build
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-mingw-w64-i686 binutils-mingw-w64-i686
+      - name: Build and audit smoke binary
+        run: tools/build-launcher.sh

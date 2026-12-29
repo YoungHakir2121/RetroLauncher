@@ -1,0 +1,5 @@
+schema=1
+status=pinned-lock-not-complete
+
+# Third-party dependencies are not permitted in release builds until exact
+# upstream revision, source archive checksum, license, and XP/SSE evidence are recorded.
