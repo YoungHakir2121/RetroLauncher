@@ -13,7 +13,8 @@ mkdir -p build
     -Wl,--major-subsystem-version,5,--minor-subsystem-version,1 \
     -o build/RetroLaunch.exe \
     src/app/main.c src/profiles/profile.c src/platform/paths.c \
-    src/platform/storage_win32.c -Iinclude -ladvapi32 -lshell32
+    src/platform/storage_win32.c src/minecraft/metadata.c src/download/hash.c \
+    src/java/java.c -Iinclude -ladvapi32 -lshell32 -lcomctl32 -luser32
 cp resources/RetroLaunch.exe.manifest build/RetroLaunch.exe.manifest
 python3 tools/verify-pe.py build/RetroLaunch.exe
 python3 tools/verify-instruction-set.py build/RetroLaunch.exe

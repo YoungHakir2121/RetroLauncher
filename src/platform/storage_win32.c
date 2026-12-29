@@ -205,6 +205,19 @@ static rl_storage_mode rl_storage_prompt(void) {
 	return RL_STORAGE_AUTO;
 }
 
+static rl_storage_mode rl_storage_conflict_prompt(void) {
+	int result = MessageBoxW(NULL,
+		L"Both portable and installed storage markers exist.\n\n"
+		L"No data is removed automatically.\n\n"
+		L"Yes: Continue with portable data.\n"
+		L"No: Continue with installed data.\n"
+		L"Cancel: Stop and preserve both locations.",
+		L"RetroLaunch storage conflict", MB_YESNOCANCEL | MB_ICONWARNING);
+	if (result == IDYES) return RL_STORAGE_PORTABLE;
+	if (result == IDNO) return RL_STORAGE_INSTALLED;
+	return RL_STORAGE_AUTO;
+}
+
 int rl_storage_initialize(rl_storage_mode requested, rl_storage_mode *selected,
                           wchar_t *root, size_t root_capacity, DWORD *error_code) {
 	wchar_t portable_root[MAX_PATH];
@@ -237,6 +250,8 @@ int rl_storage_initialize(rl_storage_mode requested, rl_storage_mode *selected,
 		if (installed_marker < 0) return 0;
 		if (portable_marker == 1 && installed_marker == 0) mode = RL_STORAGE_PORTABLE;
 		else if (installed_marker == 1 && portable_marker == 0) mode = RL_STORAGE_INSTALLED;
+		else if (portable_marker == 1 && installed_marker == 1)
+			mode = rl_storage_conflict_prompt();
 		else mode = rl_storage_prompt();
 		if (mode == RL_STORAGE_AUTO) {
 			*error_code = ERROR_CANCELLED;
@@ -258,12 +273,6 @@ int rl_storage_initialize(rl_storage_mode requested, rl_storage_mode *selected,
 	}
 	if (!rl_storage_create_layout(root, error_code)) return 0;
 	if (!rl_storage_write_marker(root, mode, error_code)) return 0;
-	if (requested == RL_STORAGE_AUTO && portable_marker == 1
-	 && installed_marker == 1) {
-		const wchar_t *stale_root = mode == RL_STORAGE_PORTABLE
-			? installed_root : portable_root;
-		if (!rl_storage_remove_marker(stale_root, error_code)) return 0;
-	}
 	*selected = mode;
 	return 1;
 }

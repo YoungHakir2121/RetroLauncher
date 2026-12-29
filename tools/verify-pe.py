@@ -36,6 +36,8 @@ def verify(path):
     if len(data) < 64 or data[:2] != b"MZ":
         raise InvalidPE("missing DOS header")
     pe_offset = u32(data, 0x3C)
+    if pe_offset < 0x40 or pe_offset > len(data) - 24:
+        raise InvalidPE("invalid PE offset")
     if pe_offset + 24 > len(data) or data[pe_offset:pe_offset + 4] != b"PE\0\0":
         raise InvalidPE("missing PE signature")
     file_header = pe_offset + 4

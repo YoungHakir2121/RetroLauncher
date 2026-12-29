@@ -23,7 +23,8 @@ int main(void) {
 #else
 	{
 		char uuid[37];
-		CHECK(!rl_profile_offline_uuid("test", uuid));
+		CHECK(rl_profile_offline_uuid("test", uuid));
+		CHECK(strcmp(uuid, "530fa97a-357f-3c19-94d3-0c5c65c18fe8") == 0);
 	}
 #endif
 
@@ -41,6 +42,28 @@ int main(void) {
 	CHECK(!rl_safe_relative_path("folder/name "));
 	CHECK(!rl_safe_relative_path("folder/na:me"));
 	CHECK(rl_safe_relative_path("assets/item.json"));
+	CHECK(rl_safe_archive_member("assets/item.json"));
+	CHECK(!rl_safe_archive_member("../evil"));
+	{
+		char sha[41];
+		CHECK(rl_sha1((const unsigned char *)"abc", 3u, sha));
+		CHECK(strcmp(sha, "a9993e364706816aba3e25717850c26c9cd0d89d") == 0);
+	}
+	{
+		const char json[]="{\"id\":\"1.20.4\",\"mainClass\":\"net.minecraft.client.main.Main\"}";
+		char value[64];
+		CHECK(rl_json_string_field(json,"id",value,sizeof(value)));
+		CHECK(strcmp(value,"1.20.4")==0);
+		CHECK(!rl_json_string_field(json,"missing",value,sizeof(value)));
+	}
+	{
+		char args[512];
+		CHECK(rl_metadata_substitute("--username ${auth_player_name} --gameDir ${game_directory}",
+			"Steve","C:\\data","C:\\assets","1.20.4","net.minecraft.client.Main","C:\\natives",
+			args,sizeof(args)));
+		CHECK(strstr(args,"Steve")!=NULL);
+		CHECK(strstr(args,"C:\\data")!=NULL);
+	}
 	{
 		char long_path[RL_RELATIVE_PATH_MAX + 2];
 		memset(long_path, 'a', sizeof(long_path) - 1u);

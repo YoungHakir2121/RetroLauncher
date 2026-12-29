@@ -10,9 +10,9 @@ test: build/tests
 	./build/tests
 	python3 -m unittest discover -s tests -p 'test_*.py'
 
-build/tests: tests/test_core.c src/profiles/profile.c src/platform/paths.c
+build/tests: tests/test_core.c src/profiles/profile.c src/platform/paths.c src/minecraft/metadata.c src/download/hash.c
 	mkdir -p build
-	$(CC) $(CFLAGS) tests/test_core.c src/profiles/profile.c src/platform/paths.c -I. -Iinclude -Isrc -o build/tests
+	$(CC) $(CFLAGS) tests/test_core.c src/profiles/profile.c src/platform/paths.c src/minecraft/metadata.c src/download/hash.c -I. -Iinclude -Isrc -o build/tests
 
 clean:
 	rm -rf build
