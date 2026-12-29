@@ -41,6 +41,12 @@ int main(void) {
 	CHECK(!rl_safe_relative_path("folder/name "));
 	CHECK(!rl_safe_relative_path("folder/na:me"));
 	CHECK(rl_safe_relative_path("assets/item.json"));
+	{
+		char long_path[RL_RELATIVE_PATH_MAX + 2];
+		memset(long_path, 'a', sizeof(long_path) - 1u);
+		long_path[sizeof(long_path) - 1u] = '\0';
+		CHECK(!rl_safe_relative_path(long_path));
+	}
 
 	CHECK(rl_path_join("C:\\RetroLaunch", "profiles\\main.json", joined, sizeof(joined)));
 	CHECK(strcmp(joined, "C:\\RetroLaunch\\profiles\\main.json") == 0);

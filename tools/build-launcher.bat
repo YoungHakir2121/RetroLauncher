@@ -7,7 +7,7 @@ if errorlevel 1 (
   exit /b 1
 )
 if not exist build mkdir build
-"%CC%" -std=c99 -Os -Wall -Wextra -Werror -march=pentium3 -mtune=pentium3 -mno-sse2 -mfpmath=387 -D_WIN32_WINNT=0x0501 -DWINVER=0x0501 -static -mwindows -municode -Wl,--major-subsystem-version,5,--minor-subsystem-version,1 -o build\RetroLaunch.exe src\app\main.c src\profiles\profile.c src\platform\paths.c -Iinclude -ladvapi32
+"%CC%" -std=c99 -Os -Wall -Wextra -Werror -march=pentium3 -mtune=pentium3 -mno-sse2 -mfpmath=387 -D_WIN32_WINNT=0x0501 -DWINVER=0x0501 -static -mwindows -municode -Wl,--major-subsystem-version,5,--minor-subsystem-version,1 -o build\RetroLaunch.exe src\app\main.c src\profiles\profile.c src\platform\paths.c src\platform\storage_win32.c -Iinclude -ladvapi32 -lshell32
 if errorlevel 1 exit /b 1
 copy /Y resources\RetroLaunch.exe.manifest build\RetroLaunch.exe.manifest >nul
 if errorlevel 1 exit /b 1

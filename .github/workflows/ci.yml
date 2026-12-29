@@ -3,12 +3,13 @@ name: RetroLaunch CI
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 jobs:
   host-tests:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Run host-independent unit tests
         run: make test
       - name: Check Python verification scripts
@@ -17,7 +18,7 @@ jobs:
   windows-smoke-build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Install cross-compiler for smoke build
         run: |
           sudo apt-get update

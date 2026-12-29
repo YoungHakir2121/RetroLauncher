@@ -4,7 +4,7 @@ RetroLaunch is a native Windows launcher project for Minecraft: Java Edition. Th
 
 ## Current implementation
 
-The repository includes an initial C99/Win32 window, profile-name and path-validation foundations, a Windows CryptoAPI-backed offline UUID routine, and build/audit scripts. This is not a complete launcher and is not release-ready. See [`docs/implementation-status.md`](docs/implementation-status.md) for verified work and outstanding acceptance checks.
+The repository includes an initial C99/Win32 window, explicit portable/installed storage selection and directory setup, profile-name and path-validation foundations, a Windows CryptoAPI-backed offline UUID routine, and build/audit scripts. The reusable task prompt is [`retrolaunch-implement.prompt.md`](retrolaunch-implement.prompt.md). This is not a complete launcher and is not release-ready. See [`docs/implementation-status.md`](docs/implementation-status.md) for verified work and outstanding acceptance checks.
 
 ## Local checks
 

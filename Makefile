@@ -8,6 +8,7 @@ all: test
 
 test: build/tests
 	./build/tests
+	python3 -m unittest discover -s tests -p 'test_*.py'
 
 build/tests: tests/test_core.c src/profiles/profile.c src/platform/paths.c
 	mkdir -p build
